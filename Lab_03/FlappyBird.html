@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>My Website</title>
+    <link
+      rel="stylesheet"
+      href="FlappyBird.css"
+    />
+  </head>
+  <body>
+  <div class="game-wrapper">
+    <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+    <div id="currentScore" class="hud-score">0</div>
+
+    <div id="startScreen" class="overlay active">
+  <img
+    src="FlappyBirdAssets/assets/UI/message.png"
+    alt="Get Ready"
+    class="screen-graphic"
+  />
+</div>
+
+<div id="gameOverScreen" class="overlay">
+  <img
+    src="FlappyBirdAssets/assets/UI/gameover.png"
+    alt="Game Over"
+    class="screen-graphic"
+  />
+
+  <div class="game-over-panel">
+    <p>Twój wynik: <strong id="lastScore">0</strong></p>
+    <p>Najlepszy wynik: <strong id="bestScore">0</strong></p>
+    <div>
+      <h3>Top 5</h3>
+      <ol id="leaderboardList"></ol>
+    </div>
+    <button id="restartBtn" type="button">Zagraj ponownie</button>
+  </div>
+</div>
+
+  <script src="FlappyBird.js"></script>
+</body>
+
+    
+  </main>
+</html>

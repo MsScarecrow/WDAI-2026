@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>My Website</title>
+    <link
+      rel="stylesheet"
+      href="./style.css"
+    />
+  </head>
+  <body>
+    <div>
+    <input type="text" id="filter" placeholder="Szukaj..." />
+    <select id="sort-select">
+      <option value="default">oryginalna kolejność</option>
+      <option value="asc">rosnąco</option>
+      <option value="desc">malejąco</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Zdjęcie</th>
+        <th>Tytuł</th>
+        <th>Opis</th>
+      </tr>
+    </thead>
+    <tbody id="products-body"></tbody>
+  </table>
+      
+    <script src="api.js"></script>
+  </body>
+    
+  </main>
+</html>
