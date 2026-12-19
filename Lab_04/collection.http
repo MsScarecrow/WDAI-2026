@@ -1,0 +1,84 @@
+@usersUrl = http://localhost:3003
+@booksUrl = http://localhost:3001
+@ordersUrl = http://localhost:3002
+
+### Rejestracja użytkownika
+POST {{usersUrl}}/api/register
+Content-Type: application/json
+
+{
+  "email": "lorem.ipsum.xyz123@gmail.com",
+  "password": "lubiejamniki123"
+}
+
+### Logowanie użytkownika, zwraca token
+# @name login
+POST {{usersUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "lorem.ipsum@gmail.com",
+  "password": "lubiejamniki123"
+}
+
+### Automatyczne pobranie tokena z odpowiedzi logowania
+@authToken = {{login.response.body.token}}
+
+### Pobranie listy wszystkich książek
+GET {{booksUrl}}/api/books
+
+### Dodanie nowej książki (trzeba być zalogowanym)
+POST {{booksUrl}}/api/books
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Wiedźmin: Ostatnie życzenie",
+  "author": "Andrzej Sapkowski",
+  "year": 1993
+}
+
+### Pobranie książki po ID
+GET {{booksUrl}}/api/books/8
+
+### Usunięcie książki po ID
+DELETE {{booksUrl}}/api/books/5
+Authorization: Bearer {{authToken}}
+
+### Dodanie nowego zamówienia, wymaga logowania
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "userId": 2,
+  "bookId": 8,
+  "quantity": 2
+}
+
+### Zamówienie książki
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "userId": 155,
+  "bookId": 8,
+  "quantity": 1
+}
+
+### Pobranie zamówień użytkownika
+GET {{ordersUrl}}/api/orders/2
+
+### Aktualizacja zamówienia
+PATCH {{ordersUrl}}/api/orders/3
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "quantity": 5
+}
+
+### Usunięcie zamówienia
+DELETE {{ordersUrl}}/api/orders/3
+Authorization: Bearer {{authToken}}
